@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charlie de Caritat — ePortfolio</title>
+<meta name="claude:search" content="ePortfolio d'un étudiant en Bac 1 e-Business, présenté comme l'écran de sélection de personnage d'un jeu vidéo : profil du joueur, caractéristiques en barres de stats, quêtes accomplies comme preuves de compétences et invitation dans l'équipe pour le contacter. Fond bleu vif, panneaux noirs aux coins coupés, typographie condensée, barre d'XP et animations. Aussi appelé portfolio étudiant, CV en ligne ou page de présentation personnelle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;800&family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --blue:#1336f0;--deep:#0b25bd;--lite:#3a62ff;--panel:#05070f;--panel2:#0c1124;
+  --ink:#fff;--soft:#cdd8ff;--mute:#9aa6cf;--line:rgba(255,255,255,.16);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --cut:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--blue);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+::selection{background:#fff;color:var(--blue)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,h3{margin:0;font-family:"Saira Extra Condensed",Barlow,sans-serif;font-weight:800;line-height:1;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(48px,7vw,92px);letter-spacing:-.01em}
+h3{font-size:30px;letter-spacing:.005em}
+p{margin:0 0 .85em}
+a{color:inherit}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hud-t{font-family:"Chakra Petch",Barlow,sans-serif;font-weight:600}
+.band{position:relative;padding-block:clamp(56px,7vw,110px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.sub{font-family:"Chakra Petch",sans-serif;font-weight:600;font-size:18px;color:var(--soft);margin:14px 0 0}
+.sub b{color:#fff}
+.panel{background:var(--panel);clip-path:var(--cut);padding:clamp(22px,3vw,34px)}
+
+/* ---------- HUD ---------- */
+header{position:sticky;top:0;z-index:20;background:var(--panel)}
+.bar-top{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 8px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap}
+.logo b{display:grid;place-items:center;height:40px;padding:0 12px 0 10px;background:var(--blue);font:800 22px "Saira Extra Condensed",sans-serif;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.logo span{font-size:15px;color:var(--soft)}
+nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;text-decoration:none;font:600 15px "Chakra Petch",sans-serif;color:var(--soft);transition:color .2s}
+nav a kbd{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:4px;font:600 12px "Chakra Petch",sans-serif}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover,nav a[aria-current=true]{color:#fff}
+nav a:hover::after,nav a[aria-current=true]::after{transform:scaleX(1)}
+.xp{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 10px;font:600 13px "Chakra Petch",sans-serif;color:var(--soft)}
+.xp .track{flex:1;height:6px;background:#1a2147;overflow:hidden}
+.xp .track i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.xp output{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.short{display:none}
+@media(max-width:760px){.logo span{display:none}.bar-top{gap:6px}nav a kbd{display:none}nav a{padding:0 9px;font-size:14.5px}nav a::after{left:9px;right:9px}.long{display:none}.short{display:inline}}
+
+/* ---------- SELECT SCREEN ---------- */
+#accueil{overflow:hidden;padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(36px,5vw,72px)}
+#accueil::before{content:"";position:absolute;pointer-events:none}
+#accueil::before{inset:0 0 0 38%;background:var(--deep);clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);animation:plane 1s var(--ease) both}
+.select{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.portrait{position:relative;min-height:520px;background:var(--lite);clip-path:var(--cut);overflow:hidden;animation:wipe .9s var(--ease) .15s both}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lvl{position:absolute;right:-2%;top:-4%;font:800 clamp(220px,30vw,400px)/1 "Saira Extra Condensed",sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.35);letter-spacing:-.03em;user-select:none}
+.crest{position:absolute;left:8%;bottom:20%;font:800 clamp(110px,15vw,190px)/.85 "Saira Extra Condensed",sans-serif;letter-spacing:-.02em}
+.crest small{display:block;font:600 17px "Chakra Petch",sans-serif;letter-spacing:0;color:#e4eaff;margin-top:14px}
+.ready{position:absolute;left:18px;top:18px;display:flex;gap:8px}
+.ready span{display:flex;align-items:center;gap:6px;background:var(--panel);font:600 14px "Chakra Petch",sans-serif;padding:6px 12px}
+.ready .ok{background:#fff;color:var(--blue)}
+.ready .ok svg{width:16px;height:16px}
+.plate{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;flex-wrap:wrap;padding:16px 18px;background:rgba(5,7,15,.86)}
+.plate span{display:flex;align-items:center;gap:7px;font:600 14px "Chakra Petch",sans-serif;padding:6px 10px;border:1px solid var(--line)}
+.plate svg{width:17px;height:17px}
+.sweep{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-100%);animation:sweep 6s 2s ease-in-out infinite}
+.off .sweep{animation-play-state:paused}
+
+.info{display:flex;flex-direction:column;animation:slide .8s var(--ease) .35s both}
+.info h1{font-size:clamp(52px,6.4vw,82px);letter-spacing:-.015em;animation:focus .9s var(--ease) .5s both}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 16px}
+.chips span{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:7px 12px;font:600 15px "Chakra Petch",sans-serif}
+.chips b{color:#fff}.chips em{font-style:normal;color:var(--mute)}
+.chips svg{width:18px;height:18px}
+.line{margin:0 0 16px;padding:14px 20px;border:1.5px solid #fff;font:600 clamp(19px,2vw,23px)/1.35 "Chakra Petch",sans-serif}
+.line small{display:block;margin-top:6px;font:500 14px Barlow,sans-serif;color:var(--soft)}
+.info p.intro{color:#dfe5ff;max-width:62ch}
+.mini{display:grid;gap:10px;margin:4px 0 20px}
+.stat{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3em;align-items:center;gap:12px;font:600 15px "Chakra Petch",sans-serif}
+.stat output{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.meter{height:10px;background:#1a2147;position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(var(--v));transition:transform 1.1s var(--ease) var(--d,0s)}
+.meter.dev i{background:var(--lite)}
+.self{font:500 14px Barlow,sans-serif;color:var(--mute);margin:-12px 0 20px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;text-decoration:none;font:700 17px "Chakra Petch",sans-serif;border:2px solid #fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:background .2s,color .2s}
+.btn.main{background:#fff;color:var(--blue)}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.main:hover{background:var(--lite)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-110%)}
+.btn:hover::before{transform:translateX(110%);transition:transform .6s var(--ease)}
+.btn svg{width:20px;height:20px}
+.keys{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font:500 14px "Chakra Petch",sans-serif;color:var(--soft)}
+.keys kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;margin-right:6px;border:1.5px solid var(--soft);border-radius:4px;font:600 12px "Chakra Petch",sans-serif}
+@media(max-width:900px){.select{grid-template-columns:minmax(0,1fr)}.portrait{min-height:400px}.crest{top:76px;bottom:auto}#accueil::before{inset:30% 0 0 0;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%)}}
+@media(max-width:520px){.stat{grid-template-columns:7.6em minmax(0,1fr) 2.6em;font-size:14px}.keys{display:none}.portrait{min-height:360px}}
+
+/* ---------- PROFIL ---------- */
+#profil{background:var(--deep)}
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,36px);margin-top:44px}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.lbl{display:flex;align-items:center;gap:10px;font:700 15px "Chakra Petch",sans-serif;color:var(--soft);margin-bottom:12px}
+.lbl svg{width:20px;height:20px}
+.panel h3{margin-bottom:14px}
+.fusion{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:6px 0 18px;text-align:center;font:700 16px "Chakra Petch",sans-serif}
+.fusion div{border:1.5px solid var(--line);padding:14px 6px}
+.fusion i{font-style:normal;font-size:24px;color:var(--soft)}
+.fusion .res{grid-column:1/-1;background:#fff;color:var(--blue);border-color:#fff;font:800 34px/1 "Saira Extra Condensed",sans-serif;padding:14px;text-transform:uppercase}
+.why p{color:#dfe5ff}
+
+.route{margin-top:clamp(36px,5vw,64px)}
+.path{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.path::before{content:"";position:absolute;left:14px;right:14px;top:14px;height:4px;background:rgba(255,255,255,.25)}
+.path::after{content:"";position:absolute;left:14px;right:14px;top:14px;height:4px;background:#fff;transform-origin:left;transform:scaleX(var(--p,1));transition:transform 1.6s var(--ease) .2s}
+.path li{position:relative;padding:44px 18px 0 0}
+.path li::before{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;background:var(--deep);border:4px solid #fff;transform:rotate(45deg);z-index:1}
+.path li.now::before{background:#fff;animation:pulse 2s ease-in-out infinite}
+.path em{display:block;font:600 14px "Chakra Petch",sans-serif;font-style:normal;color:var(--soft)}
+.path b{display:block;font:800 25px/1.05 "Saira Extra Condensed",sans-serif;text-transform:uppercase;margin:4px 0 6px}
+.path p{font-size:15.5px;color:#dfe5ff;margin:0}
+.path .tag{display:inline-block;margin-top:8px;font:600 13px "Chakra Petch",sans-serif;background:var(--panel);padding:3px 8px}
+@media(max-width:860px){.path{grid-template-columns:minmax(0,1fr);gap:22px}.path::before,.path::after{left:14px;right:auto;top:14px;bottom:14px;width:4px;height:auto;transform-origin:top;transform:scaleY(var(--p,1))}.path li{padding:0 0 0 48px}}
+
+.loadout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:18px}
+@media(max-width:860px){.loadout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.loadout{grid-template-columns:minmax(0,1fr)}}
+.slot{position:relative;background:var(--panel);padding:22px 20px 24px;overflow:hidden}
+.slot .ic{display:grid;place-items:center;width:52px;height:52px;background:var(--blue);margin-bottom:16px;transition:transform .4s var(--ease)}
+.slot .ic svg{width:28px;height:28px}
+.slot:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.slot h3{font-size:26px;margin-bottom:8px}
+.slot p{color:var(--soft);font-size:15.5px;margin:0}
+.slot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.slot:hover::after{transform:scaleX(1)}
+
+/* ---------- CARACTÉRISTIQUES ---------- */
+#stats::before{content:"";position:absolute;inset:0;background:var(--deep);clip-path:polygon(0 0,62% 0,40% 100%,0 100%);pointer-events:none}
+.board{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(14px,2vw,22px);margin-top:44px}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
+.big .stat{grid-template-columns:minmax(0,1fr) 3em;font-size:17px;gap:6px 12px}
+.big .stat .meter{grid-column:1/-1;height:14px}
+.big .row{padding:16px 0;border-top:1px solid var(--line)}
+.big .row:first-of-type{border-top:0;padding-top:4px}
+.big .row p{margin:10px 0 0;color:var(--soft);font-size:16px}
+.side{display:grid;gap:clamp(14px,2vw,22px);grid-template-rows:auto 1fr}
+.role{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.role h3{font-size:clamp(40px,5vw,58px)}
+.role span{font:600 14px "Chakra Petch",sans-serif;background:#fff;color:var(--blue);padding:5px 10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);color:#dfe5ff;font-size:16px}
+.list li:first-child{border-top:0}
+.list svg{width:20px;height:20px;margin-top:3px;color:var(--soft)}
+.list b{color:#fff}
+.buffs{display:grid;gap:10px}
+.buff{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);padding:12px 14px}
+.buff .ic{display:grid;place-items:center;width:44px;height:44px;background:#fff;color:var(--blue);flex:none}
+.buff b{display:block;font:700 17px "Chakra Petch",sans-serif}
+.buff span{color:var(--soft);font-size:15px}
+.main-q{background:#fff;color:var(--panel);clip-path:var(--cut);padding:clamp(22px,3vw,30px)}
+.main-q .lbl{color:var(--blue)}
+.main-q p{margin:0;font-size:17px}
+.main-q b{color:var(--blue)}
+.unlock{margin-top:clamp(14px,2vw,22px)}
+.unlock .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 40px}
+@media(max-width:760px){.unlock .grid{grid-template-columns:minmax(0,1fr)}}
+.unlock .row{padding:14px 0;border-top:1px solid var(--line)}
+.unlock .row .stat{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+.unlock .row .meter{grid-column:1/-1}
+.unlock .row p{margin:10px 0 0;color:var(--soft);font-size:15.5px}
+.unlock .row output{font-size:13px}
+
+/* ---------- QUÊTES ---------- */
+#quetes{background:var(--panel)}
+#quetes .sub{color:var(--soft)}
+.loop{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font:600 15px "Chakra Petch",sans-serif}
+.loop span{background:var(--blue);padding:8px 14px}
+.loop i{font-style:normal;color:var(--soft)}
+.quests{display:grid;gap:18px;margin-top:40px}
+.quest{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);background:var(--panel2);clip-path:var(--cut)}
+@media(max-width:860px){.quest{grid-template-columns:minmax(0,1fr)}}
+.quest .head{position:relative;background:var(--blue);padding:clamp(22px,3vw,32px);overflow:hidden;transition:background .3s}
+.quest:hover .head{background:var(--lite)}
+.quest .kind{display:flex;align-items:center;gap:8px;font:600 14px "Chakra Petch",sans-serif;color:#e4eaff;margin-bottom:14px}
+.quest .kind svg{width:18px;height:18px}
+.quest h3{font-size:clamp(32px,3.4vw,42px)}
+.reward{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:#fff;color:var(--blue);font:700 15px "Chakra Petch",sans-serif;padding:8px 12px}
+.reward svg{width:18px;height:18px}
+.stamp{position:absolute;right:16px;top:16px;font:700 13px "Chakra Petch",sans-serif;border:2px solid #fff;padding:4px 8px;transform:rotate(6deg)}
+.quest dl{margin:0;padding:clamp(22px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+@media(max-width:600px){.quest dl{grid-template-columns:minmax(0,1fr)}}
+.quest dt{display:flex;align-items:center;gap:8px;font:700 15px "Chakra Petch",sans-serif;color:var(--soft)}
+.quest dd{margin:6px 0 0;color:#e6eaff;font-size:16.5px}
+
+/* ---------- ÉQUIPE ---------- */
+#equipe{overflow:hidden}
+#equipe::before{content:"";position:absolute;inset:0 0 0 55%;background:var(--deep);clip-path:polygon(20% 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.invite{display:grid;grid-template-columns:minmax(0,720px);gap:16px;margin-top:40px}
+@media(max-width:760px){.invite{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;align-items:center;gap:16px;background:var(--panel);clip-path:var(--cut);padding:22px 22px 22px 24px}
+.card .ic{display:grid;place-items:center;width:56px;height:56px;background:var(--blue);flex:none}
+.card .ic svg{width:28px;height:28px}
+.card div{flex:1}
+.card small{display:block;font:600 14px "Chakra Petch",sans-serif;color:var(--soft)}
+.card a{font:800 clamp(22px,2.6vw,30px)/1.1 "Saira Extra Condensed",sans-serif;text-decoration:none;overflow-wrap:anywhere}
+.card a:hover{text-decoration:underline;text-underline-offset:4px}
+.copy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px;background:transparent;color:#fff;border:1.5px solid var(--line);font:600 14px "Chakra Petch",sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.copy:hover{border-color:#fff}
+.copy.done{background:#fff;color:var(--blue);border-color:#fff}
+.copy svg{width:18px;height:18px}
+footer{background:var(--panel);color:var(--mute);text-align:center;padding:24px 16px;font:500 14px "Chakra Petch",sans-serif}
+
+/* ---------- TOAST ---------- */
+.toasts{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:30;display:grid;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;background:var(--panel);border:1.5px solid #fff;padding:10px 16px 10px 12px;font:600 14px "Chakra Petch",sans-serif;animation:toast-in .5s var(--ease) both}
+.toast .ic{display:grid;place-items:center;width:34px;height:34px;background:#fff;color:var(--blue)}
+.toast .ic svg{width:20px;height:20px}
+.toast b{display:block;font-size:15px}
+.toast span{color:var(--soft)}
+.toast.out{animation:toast-out .35s ease-in both}
+
+/* ---------- arrivals (only when the script runs) ---------- */
+.js .meter.wait i{transform:scaleX(0)}
+.js .path.wait{--p:0}
+.js .quest.wait .stamp{opacity:0;transform:rotate(6deg) scale(2.2)}
+.quest .stamp{transition:opacity .35s ease-out .3s,transform .45s var(--ease) .3s}
+.js .quest.wait dl{opacity:0;transform:translateX(24px)}
+.quest dl{transition:opacity .6s var(--ease),transform .6s var(--ease)}
+
+@keyframes plane{from{transform:translateX(30%);opacity:0}}
+@keyframes wipe{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:var(--cut)}}
+@keyframes slide{from{opacity:0;transform:translateX(40px)}}
+@keyframes focus{from{opacity:0;filter:blur(10px);transform:translateX(-24px)}}
+@keyframes sweep{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}}
+@keyframes toast-in{from{opacity:0;transform:translateX(40px)}}
+@keyframes toast-out{to{opacity:0;transform:translateX(40px)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .meter.wait i{transform:scaleX(var(--v))}.js .path.wait{--p:1}
+  .js .quest.wait .stamp,.js .quest.wait dl{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.050 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+
+<header>
+  <div class="bar-top">
+    <a class="logo" href="#accueil" aria-label="Retour à l'écran de sélection"><b>CdC</b><span class="hud-t">Sélection du personnage</span></a>
+    <nav aria-label="Sections">
+      <a href="#profil" data-k="1"><kbd>1</kbd>Profil</a>
+      <a href="#stats" data-k="2"><kbd>2</kbd><span class="long">Caractéristiques</span><span class="short">Stats</span></a>
+      <a href="#quetes" data-k="3"><kbd>3</kbd>Quêtes</a>
+      <a href="#equipe" data-k="4"><kbd>4</kbd>Équipe</a>
+    </nav>
+  </div>
+  <div class="xp" aria-hidden="true"><span>XP</span><div class="track"><i id="xp"></i></div><output id="xpv">0 %</output></div>
+</header>
+
+<main>
+
+<!-- ÉCRAN DE SÉLECTION -->
+<section id="accueil" class="band">
+  <div class="wrap select">
+    <!-- PHOTO : ajouter <img src="photo.jpg" alt="Portrait de Charlie de Caritat"> juste ici, avant .lvl -->
+    <div class="portrait" role="img" aria-label="Carte du joueur Charlie de Caritat, niveau 18">
+      <div class="lvl" aria-hidden="true">18</div>
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="ready"><span class="ok"><svg class="i"><use href="#i-check"/></svg>Prêt</span><span>Joueur 1</span></div>
+      <div class="crest">CdC</div>
+      <div class="plate">
+        <span><svg class="i"><use href="#i-dumbbell"/></svg>Boxe</span>
+        <span><svg class="i"><use href="#i-gamepad"/></svg>Jeux vidéo</span>
+        <span><svg class="i"><use href="#i-users"/></svg>Esprit d'équipe</span>
+        <span><svg class="i"><use href="#i-sparkles"/></svg>Créativité</span>
+      </div>
+    </div>
+
+    <div class="info panel">
+      <h1>Charlie de Caritat</h1>
+      <div class="chips">
+        <span><em>Niveau</em><b>18</b></span>
+        <span><svg class="i"><use href="#i-cap"/></svg><em>Classe</em><b>e-Business, Bac 1</b></span>
+        <span><svg class="i"><use href="#i-heart"/></svg><em>Rôle</em><b>Soutien</b></span>
+        <span><em>Saison</em><b>26–27</b></span>
+      </div>
+      <p class="line">« Seul, on va plus vite. Ensemble, on va plus loin… et on rigole beaucoup plus. »<small>Ma réplique</small></p>
+      <p class="intro">Bonjour, je suis Charlie. Créatif, plein d'idées et toujours partant pour un projet à plusieurs, j'aime rassembler les gens, créer une bonne ambiance et partager ce que je découvre. Mon parcours m'a appris à ne rien lâcher&nbsp;: aujourd'hui, je veux mettre cette énergie au service de projets digitaux concrets.</p>
+      <div class="mini">
+        <div class="stat"><span>Créativité</span><div class="meter wait" style="--v:.9;--d:.9s"><i></i></div><output>90</output></div>
+        <div class="stat"><span>Bonne ambiance</span><div class="meter wait" style="--v:.9;--d:1.05s"><i></i></div><output>90</output></div>
+        <div class="stat"><span>Partage</span><div class="meter wait" style="--v:.85;--d:1.2s"><i></i></div><output>85</output></div>
+      </div>
+      <p class="self">Statistiques auto-évaluées.</p>
+      <div class="actions">
+        <a class="btn main" href="#profil">Lancer la partie</a>
+        <a class="btn" href="#equipe"><svg class="i"><use href="#i-plus"/></svg>Inviter dans l'équipe</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap keys" aria-hidden="true"><span><kbd>1</kbd>–<kbd>4</kbd>Changer de section</span><span><kbd>↓</kbd>Défiler</span></div>
+</section>
+
+<!-- PROFIL -->
+<section id="profil" class="band">
+  <div class="wrap">
+    <h2>Profil du joueur</h2>
+    <p class="sub"><b>Qui suis-je aujourd'hui&nbsp;?</b> Ce que je montre aux autres.</p>
+
+    <div class="duo">
+      <div class="panel">
+        <p class="lbl"><svg class="i"><use href="#i-bulb"/></svg>Ce qui m'anime</p>
+        <h3>Les bons moments, à plusieurs</h3>
+        <p style="color:#dfe5ff">Ce qui me donne de l'énergie, c'est d'aller voir mes potes, de rigoler et de passer de bons moments ensemble. J'aime apprendre, travailler en équipe et aider les autres&nbsp;: je donne le meilleur de moi quand on avance ensemble vers un même objectif.</p>
+        <p style="color:#dfe5ff;margin:0">J'aime aussi aller vers de nouvelles personnes. Chaque rencontre m'apporte une autre façon de voir les choses.</p>
+      </div>
+      <div class="panel why">
+        <p class="lbl"><svg class="i"><use href="#i-cap"/></svg>Pourquoi l'e-business&nbsp;?</p>
+        <div class="fusion" aria-label="Sciences économiques plus informatique donnent l'e-business">
+          <div>Sciences éco</div><i>+</i><div>Informatique</div>
+          <div class="res">e-Business</div>
+        </div>
+        <p>L'e-business est le mélange parfait des deux options que j'ai suivies. Les sciences économiques m'ont donné envie de comprendre comment fonctionne une entreprise&nbsp;; l'informatique m'a montré tout ce que les outils numériques permettent de faire.</p>
+        <p style="margin:0">Réunir les deux, c'était pour moi le choix le plus logique et le plus enrichissant.</p>
+      </div>
+    </div>
+
+    <div class="route">
+      <p class="lbl"><svg class="i"><use href="#i-pin"/></svg>Mon parcours</p>
+      <ol class="path wait">
+        <li><em>1re à 3e secondaire</em><b>Collège Saint-Benoît de Maredsous</b><p>Mes premières années de secondaire.</p><span class="tag">3e refaite</span></li>
+        <li><em>4e secondaire · sciences économiques</em><b>Institut de l'Assomption, Boitsfort</b><p>Découverte de l'économie et du fonctionnement des entreprises.</p><span class="tag">4e refaite</span></li>
+        <li><em>Option informatique</em><b>Préparation du Jury, Genval</b><p>J'ai choisi le Jury pour obtenir mon diplôme.</p><span class="tag">2 années rattrapées</span></li>
+        <li class="now"><em>Aujourd'hui</em><b>Bac 1 en e-Business</b><p>Le début de mon projet professionnel dans le digital.</p><span class="tag">En cours</span></li>
+      </ol>
+    </div>
+
+    <div class="route">
+      <p class="lbl"><svg class="i"><use href="#i-gamepad"/></svg>Hors du jeu&nbsp;: mes centres d'intérêt</p>
+      <div class="loadout">
+        <div class="slot"><div class="ic"><svg class="i"><use href="#i-dumbbell"/></svg></div><h3>La boxe</h3><p>Un sport qui demande de la discipline, du respect et du mental. Il m'apprend à me dépasser.</p></div>
+        <div class="slot"><div class="ic"><svg class="i"><use href="#i-gamepad"/></svg></div><h3>Les jeux vidéo</h3><p>Des univers créatifs, de la stratégie et de bons moments partagés en ligne avec mes amis.</p></div>
+        <div class="slot"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><h3>Sortir entre amis</h3><p>Rigoler, passer de bons moments&nbsp;: c'est ce qui me recharge le plus.</p></div>
+        <div class="slot"><div class="ic"><svg class="i"><use href="#i-plus"/></svg></div><h3>Faire des rencontres</h3><p>J'aime aller vers les autres, découvrir d'autres points de vue et créer des liens.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARACTÉRISTIQUES -->
+<section id="stats" class="band">
+  <div class="wrap">
+    <h2>Caractéristiques</h2>
+    <p class="sub"><b>Mieux me connaître.</b> Ce que j'ai découvert sur moi ce quadrimestre.</p>
+
+    <div class="board">
+      <div class="side">
+        <div class="panel big">
+        <p class="lbl"><svg class="i"><use href="#i-trophy"/></svg>Mes forces</p>
+        <div class="row"><div class="stat"><span>Créativité</span><output>90</output><div class="meter wait" style="--v:.9"><i></i></div></div><p>J'ai beaucoup d'inspiration et je trouve facilement des idées nouvelles.</p></div>
+        <div class="row"><div class="stat"><span>Bonne ambiance</span><output>90</output><div class="meter wait" style="--v:.9;--d:.12s"><i></i></div></div><p>Mon humour détend un groupe et donne envie de travailler ensemble.</p></div>
+        <div class="row"><div class="stat"><span>Partage</span><output>85</output><div class="meter wait" style="--v:.85;--d:.24s"><i></i></div></div><p>J'aime transmettre ce que je sais et faire profiter les autres de mes découvertes.</p></div>
+        <div class="row"><div class="stat"><span>Persévérance</span><output>80</output><div class="meter wait" style="--v:.8;--d:.36s"><i></i></div></div><p>Mon parcours le prouve&nbsp;: quand je tombe, je me relève et je vais jusqu'au bout.</p></div>
+      </div>
+        <div class="main-q">
+          <p class="lbl"><svg class="i"><use href="#i-compass"/></svg>Quête principale</p>
+          <p>Je me sens à ma place quand je crée, avec d'autres, quelque chose d'utile pour les gens. Des métiers comme le <b>marketing digital</b>, le <b>community management</b> ou la <b>gestion de projets web</b> me parlent particulièrement.</p>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="panel">
+          <div class="role"><h3>Style de jeu&nbsp;: soutien</h3><span>Profil stable</span></div>
+          <ul class="list">
+            <li><svg class="i"><use href="#i-heart"/></svg><span><b>J'aime l'harmonie.</b> Je fais attention à ce que chacun se sente bien dans le groupe.</span></li>
+            <li><svg class="i"><use href="#i-users"/></svg><span><b>Je préfère le travail en groupe.</b> J'y suis plus motivé et plus efficace que seul.</span></li>
+            <li><svg class="i"><use href="#i-hand"/></svg><span><b>Je suis un liant.</b> Je soutiens les autres et je fais le lien entre les personnes.</span></li>
+            <li><svg class="i"><use href="#i-compass"/></svg><span><b>J'apprécie un cadre clair.</b> Je donne le meilleur de moi quand je sais ce qu'on attend de moi.</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <p class="lbl"><svg class="i"><use href="#i-up"/></svg>Bonus actifs&nbsp;: mes motivations</p>
+          <div class="buffs">
+            <div class="buff"><div class="ic"><svg class="i"><use href="#i-bulb"/></svg></div><div><b>Apprendre</b><span>Découvrir de nouvelles choses me donne de l'énergie.</span></div></div>
+            <div class="buff"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><div><b>Travailler en équipe</b><span>Je suis à mon meilleur quand on avance à plusieurs.</span></div></div>
+            <div class="buff"><div class="ic"><svg class="i"><use href="#i-hand"/></svg></div><div><b>Aider</b><span>Être utile aux autres donne du sens à ce que je fais.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel unlock">
+      <p class="lbl"><svg class="i"><use href="#i-lock"/></svg>Compétences à débloquer&nbsp;: mes axes de développement</p>
+      <div class="grid">
+        <div class="row"><div class="stat"><span>Ma prise de parole</span><output>En progression</output><div class="meter dev wait" style="--v:.45"><i></i></div></div><p>Mettre plus d'énergie, de gestes et de présence quand je parle, pour capter l'attention et ne pas endormir mon public.</p></div>
+        <div class="row"><div class="stat"><span>La clarté de mon message</span><output>En progression</output><div class="meter dev wait" style="--v:.5;--d:.12s"><i></i></div></div><p>Structurer ce que je dis pour que tout le monde me comprenne du premier coup.</p></div>
+        <div class="row"><div class="stat"><span>Oser m'affirmer</span><output>En progression</output><div class="meter dev wait" style="--v:.4;--d:.24s"><i></i></div></div><p>Donner mon avis, même quand il ne va pas dans le sens du groupe.</p></div>
+        <div class="row"><div class="stat"><span>Mon organisation seul</span><output>En progression</output><div class="meter dev wait" style="--v:.5;--d:.36s"><i></i></div></div><p>Garder le même rythme quand je travaille seul que lorsque je suis en équipe.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÊTES -->
+<section id="quetes" class="band">
+  <div class="wrap">
+    <h2>Quêtes accomplies</h2>
+    <p class="sub"><b>Mes expériences &amp; compétences.</b> Ce que je peux prouver et que j'ai déjà appris à faire.</p>
+    <div class="loop" aria-label="Expérience, puis apprentissage, puis compétence"><span>Expérience</span><i>→</i><span>Apprentissage</span><i>→</i><span>Compétence débloquée</span></div>
+
+    <div class="quests">
+      <article class="quest wait">
+        <div class="head">
+          <span class="stamp">Quête terminée</span>
+          <p class="kind"><svg class="i"><use href="#i-cap"/></svg>Expérience scolaire</p>
+          <h3>Rattraper deux années grâce au Jury</h3>
+          <span class="reward"><svg class="i"><use href="#i-trophy"/></svg>Persévérance</span>
+        </div>
+        <dl>
+          <div><dt>L'expérience</dt><dd>Après avoir refait ma 3e puis ma 4e secondaire, j'avais deux ans de retard. J'ai décidé de préparer le Jury à Genval, en option informatique.</dd></div>
+          <div><dt>Ce que j'ai fait</dt><dd>J'ai changé d'école et de méthode, je me suis remis au travail et j'ai préparé les examens jusqu'à les réussir. J'ai ainsi rattrapé mes deux années perdues.</dd></div>
+          <div><dt>Ce que j'ai appris</dt><dd>Qu'un échec n'est pas une fin, et qu'avec un objectif clair et de la régularité, on peut retourner une situation.</dd></div>
+          <div><dt>Ce que cela dit de moi</dt><dd>Je ne lâche pas. Quand quelque chose me tient à cœur, je sais rebondir et aller jusqu'au bout.</dd></div>
+        </dl>
+      </article>
+
+      <article class="quest wait">
+        <div class="head">
+          <span class="stamp">Quête terminée</span>
+          <p class="kind"><svg class="i"><use href="#i-dumbbell"/></svg>Expérience sportive</p>
+          <h3>La boxe</h3>
+          <span class="reward"><svg class="i"><use href="#i-trophy"/></svg>Discipline et sang-froid</span>
+        </div>
+        <dl>
+          <div><dt>L'expérience</dt><dd>Je pratique la boxe, un sport exigeant physiquement et mentalement.</dd></div>
+          <div><dt>Ce que j'ai fait</dt><dd>Je m'entraîne régulièrement, je répète les mêmes gestes pour progresser et j'accepte d'être corrigé par l'entraîneur.</dd></div>
+          <div><dt>Ce que j'ai appris</dt><dd>Rester calme sous la pression, encaisser sans me décourager et respecter mon adversaire.</dd></div>
+          <div><dt>Ce que cela dit de moi</dt><dd>Je sais me fixer un cadre et faire des efforts dans la durée pour progresser.</dd></div>
+        </dl>
+      </article>
+
+      <article class="quest wait">
+        <div class="head">
+          <span class="stamp">Quête terminée</span>
+          <p class="kind"><svg class="i"><use href="#i-users"/></svg>Expérience personnelle</p>
+          <h3>Changer trois fois d'école</h3>
+          <span class="reward"><svg class="i"><use href="#i-trophy"/></svg>Adaptabilité et sociabilité</span>
+        </div>
+        <dl>
+          <div><dt>L'expérience</dt><dd>De Maredsous à Boitsfort puis à Genval, j'ai dû recommencer plusieurs fois dans un nouvel environnement.</dd></div>
+          <div><dt>Ce que j'ai fait</dt><dd>À chaque fois, je suis allé vers les autres, je me suis fait de nouveaux amis et je me suis adapté à de nouveaux professeurs et à de nouvelles règles.</dd></div>
+          <div><dt>Ce que j'ai appris</dt><dd>Créer rapidement des liens et trouver ma place dans un groupe que je ne connais pas.</dd></div>
+          <div><dt>Ce que cela dit de moi</dt><dd>J'aime rencontrer des gens et je m'intègre facilement. C'est un vrai atout pour les travaux de groupe et, plus tard, pour le monde professionnel.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ÉQUIPE / CONTACT -->
+<section id="equipe" class="band">
+  <div class="wrap">
+    <h2>Inviter dans l'équipe</h2>
+    <p class="sub"><b>Me contacter.</b> Une question, un projet de groupe ou simplement envie d'échanger&nbsp;? N'hésitez pas.</p>
+    <div class="invite">
+      <div class="card"><div class="ic"><svg class="i"><use href="#i-mail"/></svg></div><div><small>E-mail</small><a href="mailto:charliedecaritat@icloud.com">charliedecaritat@icloud.com</a></div><button class="copy" type="button" data-copy="charliedecaritat@icloud.com" aria-label="Copier l'adresse e-mail"><svg class="i"><use href="#i-copy"/></svg><span>Copier</span></button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>Fin de la partie · ePortfolio de Charlie de Caritat · Bac 1 e-Business · Saison 2026–2027</footer>
+
+<div class="toasts" id="toasts" aria-hidden="true"></div>
+
+<script>
+{
+  const root = document.documentElement;
+  root.classList.add('js');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Barre d'XP : progression de la lecture
+  const xp = document.getElementById('xp'), xpv = document.getElementById('xpv');
+  let ticking = false;
+  const drawXp = () => {
+    const max = root.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
+    xp.style.transform = 'scaleX(' + p + ')';
+    xpv.textContent = Math.round(p * 100) + ' %';
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drawXp); } }, {passive: true});
+  addEventListener('resize', drawXp);
+  drawXp();
+
+  // Jauges, parcours et quêtes : se remplissent à l'arrivée
+  const arrive = new IntersectionObserver(list => {
+    for (const e of list) if (e.isIntersecting) { e.target.classList.remove('wait'); arrive.unobserve(e.target); }
+  }, {threshold: .35});
+  document.querySelectorAll('.wait').forEach(el => arrive.observe(el));
+
+  // Onglet actif + succès débloqués
+  const names = {profil: 'Profil consulté', stats: 'Caractéristiques analysées', quetes: 'Quêtes passées en revue', equipe: 'Prêt à rejoindre l\'équipe'};
+  const seen = new Set();
+  const tabs = [...document.querySelectorAll('nav a')];
+  const box = document.getElementById('toasts');
+  const toast = id => {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = '<div class="ic"><svg class="i"><use href="#i-trophy"/></svg></div><div><b>Succès débloqué</b><span></span></div>';
+    t.querySelector('span').textContent = names[id];
+    box.append(t);
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), calm ? 0 : 400); }, 2600);
+  };
+  const spy = new IntersectionObserver(list => {
+    for (const e of list) {
+      if (!e.isIntersecting) continue;
+      const id = e.target.id;
+      tabs.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'));
+      if (names[id] && !seen.has(id)) { seen.add(id); toast(id); }
+    }
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('main section').forEach(s => spy.observe(s));
+
+  // Pause de l'animation du portrait quand il n'est plus visible
+  const hero = document.getElementById('accueil');
+  const idle = new IntersectionObserver(([e]) => hero.classList.toggle('off', !e.isIntersecting));
+  idle.observe(hero);
+
+  // Touches 1 à 4
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
+    const a = tabs.find(t => t.dataset.k === e.key);
+    if (a) { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior: calm ? 'auto' : 'smooth'}); }
+  });
+
+  // Boutons Copier
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const label = b.querySelector('span');
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+      b.classList.add('done'); label.textContent = 'Copié';
+      b.querySelector('use').setAttribute('href', '#i-check');
+    } catch { label.textContent = 'Sélectionnez le texte'; }
+    setTimeout(() => { b.classList.remove('done'); label.textContent = 'Copier'; b.querySelector('use').setAttribute('href', '#i-copy'); }, 2000);
+  }));
+}
+</script>
+</body>
+</html>
